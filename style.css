@@ -1,0 +1,312 @@
+/* ──────────────────────────────────────────────────
+   AI Naruto Jutsu Recognition System — styles
+   Glassmorphism dark theme
+────────────────────────────────────────────────── */
+
+/* ── Reset & Variables ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #03030f;
+  --bg2:       #07071a;
+  --glass:     rgba(255,255,255,0.05);
+  --glass-b:   rgba(255,255,255,0.10);
+  --border:    rgba(255,255,255,0.08);
+
+  --rasengan:  #00d4ff;
+  --chidori:   #ffe600;
+  --fireball:  #ff5500;
+  --neutral:   #8899aa;
+
+  --text:      #e8eaf0;
+  --sub:       #667788;
+  --accent:    #00d4ff;
+
+  --radius:    14px;
+  --radius-sm: 8px;
+  --shadow:    0 8px 32px rgba(0,0,0,0.5);
+  --glow-r:    0 0 30px rgba(0,212,255,0.3);
+  --glow-c:    0 0 30px rgba(255,230,0,0.3);
+  --glow-f:    0 0 30px rgba(255,85,0,0.35);
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── Background canvas ─────────────────────────── */
+#bgCanvas {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
+}
+
+/* ── App shell ─────────────────────────────────── */
+.app {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  padding: 0 1.5rem 1.5rem;
+  max-width: 1280px; margin: 0 auto;
+}
+
+/* ── Glass card ────────────────────────────────── */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ── Header ────────────────────────────────────── */
+.header {
+  padding: 1.2rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.2rem;
+}
+.header-inner {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+.logo {
+  font-size: 1.6rem; font-weight: 700;
+  letter-spacing: 3px;
+  color: #fff;
+}
+.logo-icon { margin-right: 6px; }
+.logo-accent { color: var(--accent); }
+
+.header-sub {
+  font-size: 0.75rem; color: var(--sub);
+  letter-spacing: 1px; text-transform: uppercase;
+  flex: 1;
+}
+.fps-counter {
+  font-size: 0.75rem; color: var(--sub);
+  font-family: monospace;
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.15);
+  padding: 3px 10px; border-radius: 20px;
+}
+
+/* ── Main layout ───────────────────────────────── */
+.main {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.2rem;
+  flex: 1;
+}
+@media (max-width: 900px) {
+  .main { grid-template-columns: 1fr; }
+}
+
+/* ── Panel labels ──────────────────────────────── */
+.panel-label {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--sub);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+/* ── Camera panel ──────────────────────────────── */
+.camera-panel {
+  padding: 1.2rem;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+
+.video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #000;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.video-stream {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#effectCanvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+/* Idle overlay */
+.idle-screen {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0.5rem;
+  background: rgba(3,3,15,0.92);
+  transition: opacity 0.4s;
+}
+.idle-icon { font-size: 2.5rem; opacity: 0.4; }
+.idle-text { font-size: 1rem; color: var(--sub); font-weight: 500; }
+.idle-sub  { font-size: 0.8rem; color: var(--sub); opacity: 0.6; }
+
+/* Gesture badge */
+.gesture-badge {
+  position: absolute; top: 12px; right: 12px;
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.8rem; font-weight: 600;
+  border: 1px solid var(--glass-b);
+  animation: badgePop 0.3s ease;
+}
+@keyframes badgePop {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* Controls */
+.controls {
+  display: flex; gap: 0.75rem;
+}
+.btn {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  letter-spacing: 0.5px;
+}
+.btn:hover:not(:disabled) { background: var(--glass-b); transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.btn-start { border-color: rgba(0,212,255,0.3); color: var(--accent); }
+.btn-start:hover:not(:disabled) { box-shadow: 0 0 16px rgba(0,212,255,0.2); }
+.btn-stop  { border-color: rgba(255,60,60,0.3); color: #ff6060; }
+.btn-stop:hover:not(:disabled)  { box-shadow: 0 0 16px rgba(255,60,60,0.2); }
+
+/* ── Info panel ────────────────────────────────── */
+.info-panel {
+  display: flex; flex-direction: column; gap: 1rem;
+}
+
+/* Jutsu display */
+.jutsu-display {
+  padding: 1.2rem;
+  text-align: center;
+  min-height: 140px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: box-shadow 0.4s;
+}
+.jutsu-name {
+  font-size: 1.15rem; font-weight: 700;
+  color: #fff; margin-bottom: 0.4rem;
+  transition: all 0.3s;
+}
+.jutsu-desc {
+  font-size: 0.78rem; color: var(--sub);
+  line-height: 1.5;
+}
+.jutsu-energy {
+  margin-top: 0.6rem;
+  height: 4px; width: 80%;
+  border-radius: 2px;
+  background: transparent;
+  transition: all 0.4s;
+}
+
+/* Guide list */
+.guide { padding: 1.2rem; }
+.guide-list { display: flex; flex-direction: column; gap: 0.85rem; }
+
+.guide-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
+  cursor: default;
+}
+.guide-item:hover { background: var(--glass-b); }
+.guide-item.active-guide { background: var(--glass-b); }
+
+.guide-icon {
+  font-size: 1.5rem; width: 36px; text-align: center; flex-shrink: 0;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+.rasengan-icon { color: var(--rasengan); }
+.chidori-icon  { color: var(--chidori); }
+.fireball-icon { color: var(--fireball); }
+
+.guide-info { flex: 1; }
+.guide-name { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+.guide-hint { font-size: 0.72rem; color: var(--sub); margin-top: 2px; }
+
+/* Confidence bar */
+.guide-bar {
+  width: 60px; height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px; overflow: hidden; flex-shrink: 0;
+}
+.guide-fill {
+  height: 100%; width: 0%; border-radius: 2px;
+  transition: width 0.3s ease;
+}
+#fill-rasengan { background: var(--rasengan); box-shadow: 0 0 6px var(--rasengan); }
+#fill-chidori  { background: var(--chidori);  box-shadow: 0 0 6px var(--chidori);  }
+#fill-fireball { background: var(--fireball); box-shadow: 0 0 6px var(--fireball); }
+
+/* Stats row */
+.stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+}
+.stat-card {
+  padding: 0.9rem 0.5rem;
+  text-align: center;
+}
+.stat-val {
+  font-size: 1.4rem; font-weight: 700; color: var(--accent);
+}
+.stat-lbl {
+  font-size: 0.65rem; color: var(--sub);
+  text-transform: uppercase; letter-spacing: 1px; margin-top: 2px;
+}
+
+/* ── Footer ────────────────────────────────────── */
+.footer {
+  text-align: center;
+  font-size: 0.7rem; color: var(--sub);
+  padding: 1rem 0 0.5rem;
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+  letter-spacing: 0.5px;
+}
+
+/* ── Jutsu active states (applied via JS) ───────── */
+body.active-rasengan .jutsu-display {
+  box-shadow: 0 0 40px rgba(0,212,255,0.35), inset 0 0 30px rgba(0,212,255,0.05);
+}
+body.active-chidori .jutsu-display {
+  box-shadow: 0 0 40px rgba(255,230,0,0.4), inset 0 0 30px rgba(255,230,0,0.06);
+}
+body.active-fireball .jutsu-display {
+  box-shadow: 0 0 40px rgba(255,85,0,0.4), inset 0 0 30px rgba(255,85,0,0.06);
+}
+
+/* ── Utility animations ────────────────────────── */
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+@keyframes pulse  { 0%,100%{opacity:1} 50%{opacity:0.5} }
+@keyframes spin   { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }

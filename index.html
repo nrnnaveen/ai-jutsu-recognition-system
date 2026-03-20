@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Naruto Jutsu Recognition System</title>
+<link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<!-- ── Particle background ─────────────────────────────────── -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- ── App Shell ───────────────────────────────────────────── -->
+<div class="app">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">JUTSU<span class="logo-accent">AI</span></span>
+      </div>
+      <div class="header-sub">Naruto Hand Sign Recognition System</div>
+      <div class="fps-counter" id="fpsDisplay">-- FPS</div>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- Left: Camera panel -->
+    <section class="camera-panel glass">
+      <div class="panel-label">LIVE FEED</div>
+
+      <div class="video-wrap" id="videoWrap">
+        <!-- Webcam stream (MJPEG from server) -->
+        <img id="videoStream" alt="camera feed" class="video-stream"/>
+
+        <!-- Canvas overlay for JS effects -->
+        <canvas id="effectCanvas"></canvas>
+
+        <!-- Idle placeholder -->
+        <div class="idle-screen" id="idleScreen">
+          <div class="idle-icon">📷</div>
+          <div class="idle-text">Camera Offline</div>
+          <div class="idle-sub">Press Start Camera to begin</div>
+        </div>
+
+        <!-- Gesture badge (top-right of video) -->
+        <div class="gesture-badge" id="gestureBadge" style="display:none">
+          <span id="gestureBadgeIcon"></span>
+          <span id="gestureBadgeName"></span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button class="btn btn-start" id="btnStart" onclick="startCamera()">
+          <span>▶</span> Start Camera
+        </button>
+        <button class="btn btn-stop" id="btnStop" onclick="stopCamera()" disabled>
+          <span>■</span> Stop Camera
+        </button>
+      </div>
+    </section>
+
+    <!-- Right: Info panel -->
+    <section class="info-panel">
+
+      <!-- Active Jutsu display -->
+      <div class="jutsu-display glass" id="jutsuDisplay">
+        <div class="panel-label">ACTIVE JUTSU</div>
+        <div class="jutsu-name" id="jutsuName">Awaiting Hand Sign…</div>
+        <div class="jutsu-desc" id="jutsuDesc">Show a hand sign to the camera</div>
+        <div class="jutsu-energy" id="jutsuEnergy"></div>
+      </div>
+
+      <!-- Gesture guide -->
+      <div class="guide glass">
+        <div class="panel-label">HAND SIGN GUIDE</div>
+        <div class="guide-list">
+          <div class="guide-item" id="guide-rasengan">
+            <div class="guide-icon rasengan-icon">🌀</div>
+            <div class="guide-info">
+              <div class="guide-name">Rasengan</div>
+              <div class="guide-hint">Open palm • All fingers spread</div>
+            </div>
+            <div class="guide-bar"><div class="guide-fill" id="fill-rasengan"></div></div>
+          </div>
+          <div class="guide-item" id="guide-chidori">
+            <div class="guide-icon chidori-icon">⚡</div>
+            <div class="guide-info">
+              <div class="guide-name">Chidori</div>
+              <div class="guide-hint">2 fingers up • Index + Middle</div>
+            </div>
+            <div class="guide-bar"><div class="guide-fill" id="fill-chidori"></div></div>
+          </div>
+          <div class="guide-item" id="guide-fireball">
+            <div class="guide-icon fireball-icon">🔥</div>
+            <div class="guide-info">
+              <div class="guide-name">Fire Style: Fireball</div>
+              <div class="guide-hint">Closed fist • All fingers down</div>
+            </div>
+            <div class="guide-bar"><div class="guide-fill" id="fill-fireball"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card glass">
+          <div class="stat-val" id="statTotal">0</div>
+          <div class="stat-lbl">Total Casts</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-val" id="statLast">—</div>
+          <div class="stat-lbl">Last Jutsu</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-val" id="statStreak">0</div>
+          <div class="stat-lbl">Streak</div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">Built with MediaPipe · OpenCV · Flask · Canvas API</footer>
+</div>
+
+<!-- Audio elements (synthesized tones as fallback) -->
+<audio id="sfx-rasengan" preload="auto"></audio>
+<audio id="sfx-chidori"  preload="auto"></audio>
+<audio id="sfx-fireball" preload="auto"></audio>
+
+<!-- Scripts -->
+<script src="/static/js/audio.js"></script>
+<script src="/static/js/effects.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
