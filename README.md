@@ -16,7 +16,7 @@ pip install -r requirements.txt
 python app.py
 
 # 4. Open browser
-# http://localhost:5000
+# http://localhost:****
 ```
 
 ## Hand Signs
