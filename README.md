@@ -44,8 +44,4 @@ jutsu-app/
         └── audio.js    ← Web Audio API sound synth
 ```
 
-## Troubleshooting
-
-- **Camera not found**: Try a different camera index in `app.py` (`cv2.VideoCapture(1)`)
-- **mediapipe install fails**: Use Python 3.9–3.11 (not 3.12+)
-- **No sound**: Click anywhere on the page first (browser autoplay policy)
+## - Naveen
